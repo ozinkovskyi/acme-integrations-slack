@@ -1,6 +1,6 @@
 {
   "name": "acme-integrations-slack",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Slack app integration for the Acme Workflow platform",
   "type": "module",
   "private": true,
