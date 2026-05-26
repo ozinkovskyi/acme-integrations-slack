@@ -1,0 +1,42 @@
+# Slack app manifest — used by `slack apps create` to bootstrap the app.
+# Versioned here in source control so config drift is reviewable.
+display_information:
+  name: Acme Workflow
+  description: Trigger and manage Acme workflows from Slack
+  background_color: "#2E2E3A"
+
+features:
+  bot_user:
+    display_name: Acme Workflow Bot
+    always_online: true
+  slash_commands:
+    - command: /acme
+      url: https://slack.acmeworkflow.example/slack/commands
+      description: Manage Acme workflows
+      usage_hint: "[run|list|status] <args>"
+      should_escape: false
+
+oauth_config:
+  redirect_urls:
+    - https://slack.acmeworkflow.example/slack/oauth/callback
+  scopes:
+    bot:
+      - chat:write
+      - chat:write.public
+      - commands
+      - users:read
+      - users:read.email
+      - app_mentions:read
+
+settings:
+  event_subscriptions:
+    request_url: https://slack.acmeworkflow.example/slack/events
+    bot_events:
+      - app_mention
+      - message.channels
+  interactivity:
+    is_enabled: true
+    request_url: https://slack.acmeworkflow.example/slack/interactive
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: true
