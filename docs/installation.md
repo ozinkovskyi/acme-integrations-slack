@@ -35,3 +35,7 @@ Should return a private (ephemeral) message listing the commands.
 Workspace admins → **Apps** → **Acme Workflow** → **Configuration** → **Remove App**.
 
 This revokes the OAuth tokens at Slack's side. Our internal record of the workspace-token mapping is purged within 24h by the cleanup cron.
+
+## Socket Mode (alternative deployment)
+
+For on-prem deployments without a public ingress, the app supports Socket Mode. Set `SLACK_APP_TOKEN` (xapp-1-...) and `SOCKET_MODE=true`. Slash command + interactive URLs become irrelevant in this mode.
